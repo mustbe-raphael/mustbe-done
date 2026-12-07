@@ -19,9 +19,9 @@ The project is inspired by the [Task Tracker](https://roadmap.sh/projects/task-t
 **Version 1 — Interactive menu** *(in progress)*
 - [x] Menu with input validation
 - [x] Load and save tasks in JSON (creates the file automatically)
-- [ ] Add a task
-- [ ] List tasks
-- [ ] Mark a task as done
+- [x] Add a task
+- [x] List tasks
+- [x] Mark a task as done
 - [ ] Remove a task
 
 **Version 2 — CLI**
