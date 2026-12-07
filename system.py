@@ -1,34 +1,82 @@
-from lib.interface import *
-from time import sleep
+from lib.interface import menu, erro, linha
+from lib.arquivos import carregar_tarefas, salvar_tarefas
 
-arquivo = 'tasks.json'
+tasks = carregar_tarefas()
 
-contId = 1
+next_id = 0
 
 while True:
-    resposta = menu()
 
-    tasks = list()
-    add = dict()
+    escolha = menu()
 
-    if resposta == 1:
+    if escolha == 1:
+        dados = dict()
+        if len(tasks) == 0:
+            next_id = 0
+        else:
+            for tarefa in tasks:            # O for percorre o arquivo JSON.
+                if tarefa['id'] > next_id:
+                    next_id = tarefa['id']  # Ao encontrar o maior ID registrado ele o guarda na variável next_id.
+        dados["id"] = next_id + 1           # Com o maior ID registrado na variável next_id, aqui soma-se 1 a esse valor para registrá-lo como o próximo ID da nova tarefa.
+        dados["description"] = str(input("Descrição da tarefa: "))
+        dados["status"] = 'todo'
+        tasks.append(dados) # Adiciona o dicionário dados na lista tasks.
+        salvar_tarefas(tasks) # Salva a lista tasks no arquivo JSON.
+        linha()
+        print(f'Nova tarefa "{dados["description"]}" adicionada com sucesso!')
 
-        add['id'] = f'{max}'
-        add['description'] = str(input('tarefa: '))
-        add['status'] = 'todo'
+    if escolha == 2:
+        if len(tasks) == 0: # Verifica se há tarefas no arquivo JSON.
+            print()
+            print('Ainda não há tarefas!')
+        else:
+            linha()
+            print()
+            for tarefa in tasks:
+                print(f'Tarefa {tarefa["id"]}: {tarefa["description"]} - Status: {tarefa["status"]}.')
+                print()
 
-        tasks.append(add.copy())
+    if escolha == 3:
 
-        contId += 1
+        max_id = 0
 
-    elif resposta == 2:
+        if len(tasks) == 0: # Verifica se há tarefas no arquivo JSON, se não houver, interrompe e volta ao menu.
+            print()
+            print('Ainda não há tarefas!')
 
-    elif resposta == 3:
 
-    elif resposta == 4:
+        else:
+            linha()
+            print()
+            for tarefa in tasks: # O for percorre a lista tasks e mostra as tarefas.
+                print(f'Tarefa {tarefa["id"]}: {tarefa["description"]} - Status: {tarefa["status"]}.')
+                print()
+                if tarefa['id'] > max_id:
+                    max_id = tarefa['id']  # Ao encontrar o maior ID registrado, ele é guardado na variável max_id.
+            while True:
+                try:
+                    choice = int(input("ID da tarefa que deseja marcar como concluída: "))
+                    if choice < 1 or choice > max_id:
+                        erro()
+                        continue
+                    else:
+                        for tarefa in tasks:
+                            if tarefa['id'] == choice:
+                                tarefa['status'] = 'done'
+                                salvar_tarefas(tasks)
+                                print('Status alterado com sucesso!')
+                                print()
+                    break
+                except ValueError:
+                    erro()
+                except KeyboardInterrupt:
+                    print('Usuário preferiu não inserir os dados. Voltando ao menu.')
+                    print()
+                    break
 
-    elif resposta == 5:
+
+
+    if escolha == 5:
+        print('Programa finalizado com sucesso!')
         break
-    else:
-        print('⚠️ \033[1;31mERRO: Digite uma opção válida.\033[m')
-    sleep(2)
+

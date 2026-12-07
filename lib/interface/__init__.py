@@ -27,3 +27,6 @@ def menu():
             return escolha
         except ValueError:
             erro()
+        except KeyboardInterrupt:
+            print('Usuário preferiu não inserir os dados. Programa encerrado.')
+            break
