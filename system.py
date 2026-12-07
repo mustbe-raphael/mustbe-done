@@ -62,10 +62,15 @@ while True:
                     else:
                         for tarefa in tasks:
                             if tarefa['id'] == choice:
-                                tarefa['status'] = 'done'
-                                salvar_tarefas(tasks)
-                                print('Status alterado com sucesso!')
-                                print()
+
+                                if tarefa['status'] == 'done':
+                                    print('Essa tarefa já foi marcada como concluída!')
+                                    print()
+                                else:
+                                    tarefa['status'] = 'done'
+                                    salvar_tarefas(tasks)
+                                    print('Status alterado com sucesso!')
+                                    print()
                     break
                 except ValueError:
                     erro()
