@@ -16,13 +16,13 @@ The project is inspired by the [Task Tracker](https://roadmap.sh/projects/task-t
 
 ## 🗺️ Roadmap
 
-**Version 1 — Interactive menu** *(in progress)*
+**Version 1 — Interactive menu** *(done)*
 - [x] Menu with input validation
 - [x] Load and save tasks in JSON (creates the file automatically)
 - [x] Add a task
 - [x] List tasks
 - [x] Mark a task as done
-- [ ] Remove a task
+- [x] Remove a task
 
 **Version 2 — CLI**
 - [ ] Replace the menu with terminal commands (`add`, `list`, `mark-done`...)

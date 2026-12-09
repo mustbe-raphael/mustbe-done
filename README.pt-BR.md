@@ -16,13 +16,13 @@ O projeto é inspirado no desafio [Task Tracker](https://roadmap.sh/projects/tas
 
 ## 🗺️ Roadmap
 
-**Versão 1 — Menu interativo** *(em andamento)*
+**Versão 1 — Menu interativo** *(finalizada)*
 - [x] Menu com validação de entrada
 - [x] Carregar e salvar tarefas em JSON (cria o arquivo automaticamente)
 - [x] Adicionar tarefa
 - [x] Listar tarefas
 - [x] Marcar tarefa como concluída
-- [ ] Remover tarefa
+- [x] Remover tarefa
 
 **Versão 2 — CLI**
 - [ ] Trocar o menu por comandos no terminal (`add`, `list`, `mark-done`...)
