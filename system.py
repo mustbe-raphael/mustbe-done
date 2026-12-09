@@ -51,7 +51,7 @@ while True:
             for tarefa in tasks: # O for percorre a lista tasks e mostra as tarefas.
                 print(f'Tarefa {tarefa["id"]}: {tarefa["description"]} - Status: {tarefa["status"]}.')
                 print()
-                if tarefa['id'] > max_id:
+                if tarefa['id'] > max_id: # Essa verificação é somente para tratamento de erros.
                     max_id = tarefa['id']  # Ao encontrar o maior ID registrado, ele é guardado na variável max_id.
             while True:
                 try:
@@ -79,6 +79,51 @@ while True:
                     print()
                     break
 
+
+    if escolha == 4:
+
+        id_list = []
+
+        if len(tasks) == 0:  # Verifica se há tarefas no arquivo JSON, se não houver, interrompe e volta ao menu.
+            print()
+            print('Ainda não há tarefas!')
+
+
+        else:
+            linha()
+            print()
+
+            for tarefa in tasks:  # O for percorre a lista tasks e mostra as tarefas.
+
+                id_list.append(tarefa["id"])
+
+                print(f'Tarefa {tarefa["id"]}: {tarefa["description"]} - Status: {tarefa["status"]}.')
+                print()
+
+            while True:
+                try:
+                    choice = int(input("ID da tarefa que deseja remover (após deletada, não é possível recuperar): "))
+
+                    if choice not in id_list:
+                        print('⚠️ \033[1;31mTarefa não encontrada.\033[m')
+                        continue
+
+                    else:
+                        for tarefa in tasks:
+                            if tarefa['id'] == choice:
+                                tasks.remove(tarefa) # O remove() aqui funciona bem porque ele deleta o item completo comparado no for acima
+                                salvar_tarefas(tasks)
+                                print(f'A tarefa "{tarefa["description"]}" foi removida com sucesso!')
+                                print()
+                                break
+
+                    break
+                except ValueError:
+                    erro()
+                except KeyboardInterrupt:
+                    print('Usuário preferiu não inserir os dados. Voltando ao menu.')
+                    print()
+                    break
 
 
     if escolha == 5:
